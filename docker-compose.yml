@@ -1,0 +1,13 @@
+services:
+  cpgen-web:
+    build: .
+    container_name: cpgen-web
+    ports:
+      - "8000:8000"
+    environment:
+      - CPGEN_CONFIG_PATH=/config/cpgen-config.yaml
+    volumes:
+      - ./docker-data/config:/config
+      - ./docker-data/cache:/root/.cache/cpgen
+      - ./docker-data/output:/root/Documents/cpgen-Radio
+    restart: unless-stopped

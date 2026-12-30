@@ -10,6 +10,13 @@ before the tag is pushed, not after.
 
 ## Unreleased
 
+- **Self-hosted web application (`python/web_api.py`, `python/web_server.py`, `web/`, `Dockerfile`,
+  `docker-compose.yml`).** Wraps the existing Python engine behind a FastAPI REST/SSE API and a
+  React + Vite + TypeScript + Tailwind CSS + Leaflet frontend: radio fleet overview, global and
+  per-codeplug config editors (all writes through `config_store`, masked secret preservation, raw
+  YAML editor, change log), live repeater/zone Leaflet map preview with coordinate picking,
+  hardware limit diagnostics via `codeplug_analysis`, real-time SSE generation progress/logs with
+  cancellation, and ZIP/PDF/CSV output downloads.
 - **Roaming zones and scan lists are no longer split by country without need** (AnyTone). cpgen
   checks every repeater's input frequency against all the countries involved: if all are allowed
   everywhere (Germany with France, Austria, the Czech Republic, ...), it stays one list, and the
