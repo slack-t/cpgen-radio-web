@@ -10,8 +10,3 @@ __pycache__/
 
 # uv sync environment (pyproject.toml / uv.lock)
 /.venv/
-
-# Web frontend build & dependencies
-web/node_modules/
-web/dist/
-

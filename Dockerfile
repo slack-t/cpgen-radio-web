@@ -19,8 +19,16 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
 
 RUN pip install --no-cache-dir --upgrade pip
 
+# Read headless runtime deps dynamically from upstream pyproject.toml (skipping GUI/desktop-only packages)
 COPY pyproject.toml ./
-RUN pip install --no-cache-dir --group web
+COPY web/requirements.txt ./web/requirements.txt
+RUN python -c 'import pathlib, tomllib; \
+    deps = tomllib.loads(pathlib.Path("pyproject.toml").read_text())["dependency-groups"]["runtime"]; \
+    skip = ("pyside6", "pywin", "winrt-", "openpyxl", "bleak", "pyserial", "mcp"); \
+    keep = [d for d in deps if not d.lower().startswith(skip)]; \
+    pathlib.Path("/tmp/engine-reqs.txt").write_text("\n".join(keep) + "\n")' \
+    && pip install --no-cache-dir -r /tmp/engine-reqs.txt -r web/requirements.txt \
+    && rm -f /tmp/engine-reqs.txt
 
 COPY python/ ./python/
 COPY data/ ./data/
